@@ -46,6 +46,7 @@ graph TD
 --- 
 
 ## 🧹 Data Cleaning & Preparation (Python)
+**[dataco_supply_chain_analysis.ipynb](./dataco_supply_chain_analysis.ipynb)
 ```python
 # 1. Standardizing column names
 df.columns = df.columns.str.lower().str.strip().str.replace(' ', '_')
