@@ -230,3 +230,68 @@ SELECT
     order_status, type AS payment_type
 FROM dataco_supply_chain;
 ```
+
+---
+
+## 📈 Power BI Dashboard Preview
+* Interactivity & NavigationLeft-Hand Navigation Rail: Provides seamless switching across all six analytical views (Executive Overview, Product & Merchandising, Global Market & Geography, Supply Chain & Logistics, Seasonality & Ordering Patterns, and Customer & Risk Analysis).   
+
+* Collapsible Slicer Panel & Reset Action: Users can filter dynamically by Year, Revenue Type, Market, Customer Segment, and additional attributes, or click Reset Filters to return to the global baseline.
+
+<img width="891" height="498" alt="image" src="https://github.com/user-attachments/assets/fd53a624-4151-4fe3-b7c1-49d0300a731d" />
+<img width="890" height="499" alt="image" src="https://github.com/user-attachments/assets/7fd63765-d237-4609-abad-7f54ef8ad80c" />
+<img width="887" height="496" alt="image" src="https://github.com/user-attachments/assets/3ddc086a-3b2c-4a13-904d-db01b7169ac5" />
+<img width="892" height="498" alt="image" src="https://github.com/user-attachments/assets/42428a7d-5982-4b62-be44-06c1e72b9465" />
+<img width="888" height="496" alt="image" src="https://github.com/user-attachments/assets/af2e780c-fbfc-4d88-888b-91ac6447d781" />
+<img width="891" height="500" alt="image" src="https://github.com/user-attachments/assets/2310846b-0585-4753-bca7-981d4d96bf91" />
+
+---
+
+## 🔍 Key Findings & Insights
+This 6-page Power BI solution provides an end-to-end operational and commercial view of DataCo Global (2015–2018). Across 65,749 unique orders and 20,649 customers, the business generated $36.78M in Gross Potential Revenue, $33.05M in Possible Net Revenue, and $3.97M in Possible Profit across 384,076 total units sold.
+
+**1. Executive Revenue Realization & Segment Mix**
+* **High In-Pipeline & At-Risk Exposure**: Out of $33.05M in net revenue, $14.48M is fully realized (Complete/Closed), while $17.17M sits in pipeline/pending statuses and $1.41M is tied up in canceled or suspected fraud orders.
+* 
+* **Consumer & Transfer Dominance**: The Consumer segment generates $17.16M in net revenue (AOV $503.09), outpacing Corporate ($10.03M) and Home Office ($5.86M, AOV $497.54). By payment channel, Transfer ($12.64M, 38.24%) and Debit ($9.17M, 27.73%) account for nearly two-thirds of total volume.
+
+**2. Product Merchandising & Global Market Concentration**
+* **High-Ticket Leaders vs. High-Volume Staples**: Field & Stream Sportsman 16 Gun Fire Safe leads net revenue at $6.2M, whereas Perfect Fitness Perfect Rip Deck leads unit volume with 73,698 units sold.
+
+* **Europe & LATAM Lead Global Markets**: Europe ($9.8M, led by Western Europe at $5.30M) and LATAM ($9.2M, led by Central America at $5.09M) represent the top revenue markets, ahead of Pacific Asia ($7.4M), USCA ($4.6M), and Africa ($2.1M).
+
+**3. Supply Chain SLA & Delivery Bottlenecks**
+* **Over Half of Shipments Run Late**: 54.83% (98,976 line items) are flagged for late delivery risk, compared to 23.04% (Advance shipping), 17.83% (Shipping on time), and 4.30% (Shipping cancelled).
+
+* **Expedited Shipping Modes Miss SLAs Most Frequently**: First Class (95.27% late rate) and Second Class (76.72% late rate) suffer severe SLA misses relative to Standard Class (38.13% late rate), showing that promised transit windows on expedited tiers are consistently outpaced by real fulfillment times.
+
+**4. Seasonality, Customer Loyalty & Risk Profiling**
+* **Consistent Multi-Year Run Rate**: Full-year net revenue held steady at ~$11.1M in 2015 and ~$11.1M in 2016, followed by $10.6M in 2017 (with 2018 reflecting partial January data).
+
+* **Repeat Buyers & Fraud/Cancellation Exposure**: Repeat buyers (56.99%) outnumber one-time buyers (43.01%)[cite: 10]. Across 7,754 canceled and suspected fraud orders, Suspected Fraud accounts for $741,492.32 and Cancelled accounts for $668,244.99 in revenue at risk—heavily concentrated in Transfer transactions.
+
+---
+
+## 💡 Strategic Business Recommendations
+* **Recalibrate Expedited Shipping SLAs**: Audit fulfillment handoffs and carrier transit schedules for First Class (95.27% late) and Second Class (76.72% late) shipments, or adjust promised delivery windows to align customer expectations with operational capacity.
+
+* **Tighten Fraud & Cancellation Controls on Transfers**: Implement automated payment verification and risk scoring on high-value Transfer orders to protect the $1.41M ($741.5K suspected fraud + $668.2K canceled) currently lost to order friction.
+
+* **Convert One-Time Buyers into Repeat Cohorts**: Launch post-purchase retention offers targeting the 43.01% one-time buyer cohort—focusing on high-volume staples (Perfect Fitness Perfect Rip Deck) and top-performing regions (Western Europe, Central America).
+
+* **Prioritize High-Margin Department Expansion**: Scale merchandising visibility for strong-margin categories within Apparel and Fan Shop ($15.38M net revenue, 11.93% profit margin) to expand overall bottom-line profitability.
+
+---
+
+## 👤 15. Author & Acknowledgments
+* Jhernwin E. Flora
+
+* Aspiring Data Analyst | BS Mathematics Graduate
+
+* [GitHub Profile](https://github.com/jhernwinflora)
+  
+* [LinkedIn Profile](https://www.linkedin.com/in/jhernwin-flora-8a972a3a7/?isSelfProfile=true)
+
+
+
+
