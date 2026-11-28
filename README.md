@@ -41,3 +41,62 @@ graph TD
     C -->|Curated Semantic Layer:<br/>vw_powerbi_supply_chain| E[Power BI 6-Page Dashboard]
     D --> F[Actionable Business Insights & Recommendations]
     E --> F
+```
+
+--- 
+
+## 🧹 Data Cleaning & Preparation (Python)
+
+# 1. Standardizing column names
+df.columns = df.columns.str.lower().str.strip().str.replace(' ', '_')
+
+# 2. # Rename columns using a dictionary
+df = df.rename(columns={
+    'type': 'payment_type',
+    'days_for_shipment_(scheduled)': 'scheduled_shipping_days',
+    'days_for_shipping_(real)': 'actual_shipping_days'
+})
+
+# 3. Standardize payment type values in 'payment_type'
+df['payment_type'] = df['payment_type'].replace({
+    'DEBIT': 'Debit',
+    'CREDIT': 'Credit',
+    'CASH': 'Cash',
+    'PAYMENT': 'Payment',
+    'TRANSFER': 'Transfer'
+})
+
+# 4. Standardize all 9 order_status values 
+df['order_status'] = df['order_status'].replace({
+    'CANCELED': 'Cancelled',
+    'CLOSED': 'Closed',
+    'COMPLETE': 'Complete',
+    'ON_HOLD': 'On Hold',
+    'PAYMENT_REVIEW': 'Payment Review',
+    'PENDING': 'Pending',
+    'PENDING_PAYMENT': 'Pending Payment',
+    'PROCESSING': 'Processing',
+    'SUSPECTED_FRAUD': 'Suspected Fraud',
+})
+
+# 5. Standardize delivery_status value
+df['delivery_status'] = df['delivery_status'].replace({
+    'Shipping canceled': 'Shipping cancelled'
+})
+
+# 6. Drop 'product_description', 'product_status','customer_email', and 'customer_password'
+df = df.drop(columns=['product_description', 'product_status', 'customer_email', 'customer_password'])
+
+# 7. Replace 'EE. UU.' with 'United States' in the customer_country column
+df['customer_country'] = df['customer_country'].replace('EE. UU.', 'Estados Unidos')
+
+# 8. Fill missing values in 'order_zipcode' and customer_lname correctly
+df['order_zipcode'] = df['order_zipcode'].fillna('Unknown')
+df['customer_lname'] = df['customer_lname'].fillna('Unknown')
+
+# 9. Handle customer_zipcode (drop the 3 missing rows instead of dropping the whole column)
+df = df.dropna(subset=['customer_zipcode'])
+
+# 10. Verify it worked by checking df.head() on the whole dataframe
+print(df.shape)
+df.head
