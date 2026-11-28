@@ -46,7 +46,7 @@ graph TD
 --- 
 
 ## 🧹 Data Cleaning & Preparation (Python)
-
+```python
 # 1. Standardizing column names
 df.columns = df.columns.str.lower().str.strip().str.replace(' ', '_')
 
@@ -100,3 +100,4 @@ df = df.dropna(subset=['customer_zipcode'])
 # 10. Verify it worked by checking df.head() on the whole dataframe
 print(df.shape)
 df.head
+```
