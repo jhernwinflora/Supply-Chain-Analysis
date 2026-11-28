@@ -101,3 +101,132 @@ df = df.dropna(subset=['customer_zipcode'])
 print(df.shape)
 df.head
 ```
+
+## IMPORTING THE CLEANED DATASET TO MYSQL
+```python
+from sqlalchemy import create_engine
+
+# 1. MySQL connection parameters (using your configured credentials)
+username = "root"
+password = "jjflora08"
+host = "localhost"
+port = "3306"
+database = "dataco_supply_chain"
+
+# 2. Create the SQLAlchemy engine
+engine = create_engine(f"mysql+pymysql://root:jjflora08@localhost:3306/dataco_supply_chain")
+
+# 3. Write your DataFrame to MySQL (replace 'df' with your actual cleaned dataframe variable name if different)
+# Make sure index=False is included so pandas doesn't add an extra unnamed index column to your SQL table
+df.to_sql("dataco_supply_chain", engine, if_exists="replace", index=False)
+```
+
+--- 
+
+## 💻 SQL Analysis & Core Queries
+```sql
+-- 1. EXECUTIVE ROLL-UP: Realized vs. Pipeline vs. Lost/At-Risk Revenue
+SELECT 
+    CASE 
+        WHEN UPPER(order_status) IN ('COMPLETE', 'CLOSED') THEN '1. Realized Revenue (Completed/Closed)'
+        WHEN UPPER(order_status) IN ('PENDING_PAYMENT', 'PENDING PAYMENT', 'PROCESSING', 'PENDING', 'ON_HOLD', 'ON HOLD', 'PAYMENT_REVIEW', 'PAYMENT REVIEW') THEN '2. In-Pipeline / Pending Revenue'
+        WHEN UPPER(order_status) IN ('CANCELED', 'CANCELLED', 'SUSPECTED_FRAUD', 'SUSPECTED FRAUD') THEN '3. At-Risk / Lost Revenue (Canceled/Fraud)'
+    END AS revenue_bucket,
+    ROUND(SUM(order_item_total), 2) AS net_revenue,
+    ROUND(SUM(order_item_total) * 100.0 / SUM(SUM(order_item_total)) OVER (), 2) AS revenue_pct
+FROM dataco_supply_chain
+GROUP BY revenue_bucket
+ORDER BY revenue_bucket ASC;
+
+-- 2. CORE KPIs: Customers, Orders, Line Items, Gross Sales, Net Revenue & Profit
+SELECT
+    COUNT(DISTINCT customer_id) AS total_unique_customers,
+    COUNT(DISTINCT order_id) AS total_unique_orders,
+    COUNT(order_item_id) AS total_line_items,
+    ROUND(SUM(sales), 2) AS total_gross_sales,
+    ROUND(SUM(order_item_total), 2) AS total_net_revenue,
+    ROUND(SUM(order_profit_per_order), 2) AS total_profit
+FROM dataco_supply_chain;
+
+-- 3. CUSTOMER SEGMENTATION & AVERAGE ORDER VALUE (AOV)
+SELECT 
+    customer_segment,
+    COUNT(DISTINCT order_id) AS unique_orders,
+    ROUND(SUM(order_item_total), 2) AS net_revenue,
+    ROUND(SUM(order_item_total) * 100.0 / SUM(SUM(order_item_total)) OVER (), 2) AS revenue_share_pct,
+    ROUND(SUM(order_item_total) / COUNT(DISTINCT order_id), 2) AS average_order_value
+FROM dataco_supply_chain
+GROUP BY customer_segment
+ORDER BY net_revenue DESC;
+
+-- 4. GLOBAL MARKETS & REGIONAL PERFORMANCE TIERS (Window RANK())
+WITH region_sales AS (
+    SELECT 
+        market,
+        order_region,
+        SUM(order_item_total) AS net_revenue,
+        SUM(order_profit_per_order) AS total_profit,
+        RANK() OVER (PARTITION BY market ORDER BY SUM(order_item_total) DESC) AS top_rank,
+        RANK() OVER (PARTITION BY market ORDER BY SUM(order_item_total) ASC) AS bottom_rank
+    FROM dataco_supply_chain
+    GROUP BY market, order_region
+)
+SELECT 
+    market,
+    order_region,
+    ROUND(net_revenue, 2) AS net_revenue,
+    ROUND(total_profit, 2) AS total_profit,
+    CASE WHEN top_rank = 1 THEN 'Top Region' ELSE 'Bottom Region' END AS performance_tier
+FROM region_sales
+WHERE top_rank = 1 OR bottom_rank = 1
+ORDER BY market, net_revenue DESC;
+
+-- 5. SUPPLY CHAIN SLA AUDIT: Scheduled vs. Actual Shipping Days & Late Risk Rate
+SELECT 
+    shipping_mode,
+    COUNT(order_item_id) AS total_shipments,
+    ROUND(AVG(scheduled_shipping_days), 2) AS avg_scheduled_days,
+    ROUND(AVG(actual_shipping_days), 2) AS avg_actual_days,
+    ROUND(AVG(actual_shipping_days - scheduled_shipping_days), 2) AS avg_variance_days,
+    ROUND(AVG(late_delivery_risk) * 100, 2) AS late_delivery_rate_pct
+FROM dataco_supply_chain
+GROUP BY shipping_mode
+ORDER BY late_delivery_rate_pct DESC;
+
+-- 6. COHORT ANALYSIS: One-Time vs. Repeat Buyers (2+ Orders)
+WITH customersummary AS (
+    SELECT 
+        customer_id,
+        COUNT(DISTINCT order_id) AS order_count,
+        SUM(order_item_total) AS total_revenue,
+        SUM(order_profit_per_order) AS total_profit
+    FROM dataco_supply_chain
+    GROUP BY customer_id
+)
+SELECT 
+    CASE WHEN order_count = 1 THEN 'One-Time Buyer' ELSE 'Repeat Buyer (2+ Orders)' END AS buyer_type,
+    COUNT(customer_id) AS customer_count,
+    ROUND(COUNT(customer_id) * 100.0 / SUM(COUNT(customer_id)) OVER (), 2) AS customer_share_pct,
+    ROUND(AVG(order_count), 2) AS avg_orders_per_customer,
+    ROUND(AVG(total_profit), 2) AS avg_lifetime_profit
+FROM customersummary
+GROUP BY buyer_type;
+
+-- 7. SEMANTIC REPORTING VIEW FOR POWER BI
+DROP VIEW IF EXISTS vw_powerbi_supply_chain;
+CREATE VIEW vw_powerbi_supply_chain AS
+SELECT 
+    order_id, order_item_id, customer_id,
+    CONCAT(customer_fname, ' ', customer_lname) AS customer_name,
+    customer_segment, customer_country, customer_state, customer_city,
+    `order_date_(dateorders)` AS order_date_dateorders,
+    `shipping_date_(dateorders)` AS shipping_date_date_orders,
+    sales, order_item_total, order_item_discount, order_item_discount_rate,
+    order_item_quantity, order_profit_per_order, order_item_profit_ratio,
+    product_name, category_name, department_name,
+    market, order_region, order_country,
+    shipping_mode, delivery_status, late_delivery_risk,
+    actual_shipping_days, scheduled_shipping_days,
+    order_status, type AS payment_type
+FROM dataco_supply_chain;
+```
