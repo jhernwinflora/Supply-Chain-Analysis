@@ -46,7 +46,7 @@ graph TD
 --- 
 
 ## 🧹 Data Cleaning & Preparation (Python)
-**[dataco_supply_chain_analysis.ipynb](./dataco_supply_chain_analysis.ipynb)
+**[dataco_supply_chain_analysis.ipynb](./dataco_supply_chain_analysis.ipynb)**
 ```python
 # 1. Standardizing column names
 df.columns = df.columns.str.lower().str.strip().str.replace(' ', '_')
@@ -125,6 +125,7 @@ df.to_sql("dataco_supply_chain", engine, if_exists="replace", index=False)
 --- 
 
 ## 💻 SQL Analysis & Core Queries
+**[dataco_supply_chain_analysis.sql](./dataco_supply_chain_analysis.sql)**
 ```sql
 -- 1. EXECUTIVE ROLL-UP: Realized vs. Pipeline vs. Lost/At-Risk Revenue
 SELECT 
@@ -235,6 +236,7 @@ FROM dataco_supply_chain;
 ---
 
 ## 📈 Power BI Dashboard Preview
+**[dataco_supply_chain_dax_and_dashboard.pbix](./dataco_supply_chain_dax_and_dashboard.pbix)**
 * Interactivity & NavigationLeft-Hand Navigation Rail: Provides seamless switching across all six analytical views (Executive Overview, Product & Merchandising, Global Market & Geography, Supply Chain & Logistics, Seasonality & Ordering Patterns, and Customer & Risk Analysis).   
 
 * Collapsible Slicer Panel & Reset Action: Users can filter dynamically by Year, Revenue Type, Market, Customer Segment, and additional attributes, or click Reset Filters to return to the global baseline.
